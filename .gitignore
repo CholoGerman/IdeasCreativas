@@ -42,5 +42,4 @@ wwwroot/lib/
 .vscode/
 
 # Render/Docker specifics
-Dockerfile
-.dockerignore
+# Dockerfile and .dockerignore are required for deployment
