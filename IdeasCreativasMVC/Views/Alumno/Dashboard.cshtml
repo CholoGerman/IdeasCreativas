@@ -1,0 +1,44 @@
+@model IdeasCreativasMVC.ViewModels.AlumnoDashboardViewModel
+@{ ViewData["Title"] = "Mi Panel"; Layout = "_Layout"; }
+
+<h1>Hola, @Model.Alumno.Nombre</h1>
+
+<div class="grid">
+    <!-- Equipo -->
+    <div class="card">
+        <h2>Tu Equipo</h2>
+        @if (Model.Equipo != null)
+        {
+            <div class="badge badge-success" style="font-size: 1rem; padding: 0.5rem 1rem">
+                @Model.Equipo.Nombre (ID: #@Model.Equipo.Id)
+            </div>
+        }
+        else
+        {
+            <p class="text-dim">Aún no has sido asignado a un equipo por el profesor.</p>
+        }
+    </div>
+
+    <!-- Postular Idea -->
+    <div class="card" style="grid-column: span 1">
+        <h2>Postular Nueva Idea</h2>
+        @if (Model.Equipo != null)
+        {
+            <form asp-action="Postular" method="post">
+                <div class="form-group">
+                    <label>Título de la Idea</label>
+                    <input name="titulo" required />
+                </div>
+                <div class="form-group">
+                    <label>Descripción detallada</label>
+                    <textarea name="descripcion" rows="4" required></textarea>
+                </div>
+                <button type="submit">Enviar Idea para Aprobación</button>
+            </form>
+        }
+        else
+        {
+            <p class="text-dim" style="opacity: 0.5">Debes estar en un equipo para postular ideas.</p>
+        }
+    </div>
+</div>

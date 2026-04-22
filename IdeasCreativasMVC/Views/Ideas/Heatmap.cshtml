@@ -1,0 +1,45 @@
+@{ ViewData["Title"] = "Mapa de Calor — Similitudes"; Layout = "_Layout"; }
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem">
+    <div>
+        <h1 style="font-size:1.8rem; margin-bottom:0.25rem">🔥 Mapa de Calor</h1>
+        <p style="color:var(--text-dim); margin:0; font-size:0.9rem">Visualización NxN de similitud entre todas las ideas (Ensemble de 3 algoritmos)</p>
+    </div>
+    <a asp-action="Index" class="btn-secondary" style="width:auto; padding:0.5rem 1.25rem; font-size:0.85rem">← Volver a Ideas</a>
+</div>
+
+<div class="card" style="overflow:auto; padding:1.5rem">
+    <div id="heatmapLoading" style="text-align:center; padding:3rem">
+        <div class="spinner"></div>
+        <p style="color:var(--text-dim); margin-top:1rem">Calculando matriz de similitud...</p>
+    </div>
+    <div id="heatmapContainer" style="display:none"></div>
+</div>
+
+<div class="heatmap-legend" style="display:flex; align-items:center; gap:1rem; margin-top:1rem; justify-content:center; flex-wrap:wrap">
+    <span style="font-size:0.8rem; color:var(--text-dim)">Escala:</span>
+    <div style="display:flex; align-items:center; gap:0.25rem">
+        <div style="width:20px; height:14px; border-radius:3px; background:#1e293b"></div>
+        <span style="font-size:0.75rem; color:var(--text-dim)">0%</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.25rem">
+        <div style="width:20px; height:14px; border-radius:3px; background:#7c3aed"></div>
+        <span style="font-size:0.75rem; color:var(--text-dim)">25%</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.25rem">
+        <div style="width:20px; height:14px; border-radius:3px; background:#db2777"></div>
+        <span style="font-size:0.75rem; color:var(--text-dim)">50%</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.25rem">
+        <div style="width:20px; height:14px; border-radius:3px; background:#f97316"></div>
+        <span style="font-size:0.75rem; color:var(--text-dim)">75%</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.25rem">
+        <div style="width:20px; height:14px; border-radius:3px; background:#fbbf24"></div>
+        <span style="font-size:0.75rem; color:var(--text-dim)">100%</span>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/heatmap.js" asp-append-version="true"></script>
+}

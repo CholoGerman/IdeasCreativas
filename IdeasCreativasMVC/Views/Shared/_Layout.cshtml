@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | S.I.C.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (Context.Session.GetString("rol") is not null)
+    {
+        <nav class="sic-nav">
+            <div class="sic-nav-brand">S.I.C.</div>
+            <div class="sic-nav-links">
+                @if (Context.Session.GetString("rol") == "profesor")
+                {
+                    <a asp-controller="Profesor" asp-action="Dashboard">Panel Admin</a>
+                }
+                else
+                {
+                    <a asp-controller="Alumno" asp-action="Dashboard">Mi Panel</a>
+                }
+                <a asp-controller="Ideas" asp-action="Index">💡 Ideas</a>
+                <a asp-controller="Auth" asp-action="Logout" class="logout-link">Cerrar Sesión</a>
+            </div>
+        </nav>
+    }
+
+    <div id="app">
+        @if (TempData["Exito"] is string ok)
+        {
+            <div class="alert-sic alert-success">@ok</div>
+        }
+        @if (TempData["Error"] is string err)
+        {
+            <div class="alert-sic alert-error">@err</div>
+        }
+        @RenderBody()
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

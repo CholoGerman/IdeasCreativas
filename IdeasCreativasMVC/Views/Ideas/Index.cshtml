@@ -1,0 +1,181 @@
+@model IdeasCreativasMVC.ViewModels.IdeasViewModel
+@{ ViewData["Title"] = Model.EsProfesor ? "Validación de Ideas" : "Ideas de mi Equipo"; Layout = "_Layout"; }
+
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem">
+    <p style="color:var(--text-dim); margin:0">@Model.Ideas.Count idea(s) encontrada(s)</p>
+    
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap">
+        <form id="filtroForm" asp-action="Index" method="get" style="display:flex; align-items:center; gap:0.5rem; margin:0">
+            @if (Model.EsProfesor)
+            {
+                <label style="margin:0; font-size:0.85rem; white-space:nowrap">Equipo:</label>
+                <select name="filtroEquipoId" style="width:auto; padding:0.25rem 0.5rem; height:32px" onchange="document.getElementById('filtroForm').submit()">
+                    <option value="todos" selected="@(Model.FiltroEquipoId == "todos")">Todos</option>
+                    @foreach (var e in Model.Equipos)
+                    {
+                        if (Model.FiltroEquipoId == e.Id.ToString())
+                        {
+                            <option value="@e.Id" selected>@e.Nombre</option>
+                        }
+                        else
+                        {
+                            <option value="@e.Id">@e.Nombre</option>
+                        }
+                    }
+                </select>
+            }
+
+            <label style="margin:0; font-size:0.85rem; white-space:nowrap">Estado:</label>
+            <select name="filtroEstado" style="width:auto; padding:0.25rem 0.5rem; height:32px" onchange="document.getElementById('filtroForm').submit()">
+                <option value="todas" selected="@(Model.FiltroEstado == "todas")">Todas</option>
+                <option value="pendientes" selected="@(Model.FiltroEstado == "pendientes")">Pendientes</option>
+                <option value="creativas" selected="@(Model.FiltroEstado == "creativas")">Solo Creativas</option>
+                <option value="aprobadas" selected="@(Model.FiltroEstado == "aprobadas")">Aprobadas</option>
+            </select>
+        </form>
+
+        @if (Model.EsProfesor)
+        {
+            <a asp-action="Heatmap" class="btn-secondary" style="width:auto; padding:0.4rem 0.8rem; font-size:0.85rem; margin:0; height:32px; display:flex; align-items:center">🔥 Heatmap</a>
+            <a asp-controller="Profesor" asp-action="Reporte" class="btn-secondary" style="width:auto; padding:0.4rem 0.8rem; font-size:0.85rem; margin:0; height:32px; display:flex; align-items:center">Exportar</a>
+        }
+    </div>
+</div>
+
+<div class="ideas-page-list">
+    @if (!Model.Ideas.Any())
+    {
+        <div class="card" style="text-align:center; padding: 4rem 2rem">
+            <div style="font-size:3rem; margin-bottom:1rem">💡</div>
+            <p style="color:var(--text-dim); font-size:1.1rem">No hay ideas para mostrar.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.Ideas)
+        {
+            var idea = item.Idea;
+            var equipo = item.Equipo;
+            var evaluada = idea.Status.Creativa || idea.Status.BienPlanteada || idea.Status.Aprobada;
+            
+            <div class="idea-full-card @(idea.Status.Aprobada ? "idea-aprobada" : "")">
+                <div class="idea-full-header">
+                    <div>
+                        <div class="idea-meta" style="margin-bottom:0.4rem">
+                            ID: #@idea.Id
+                            @if (Model.EsProfesor)
+                            {
+                                <text>· Equipo: <strong>@(equipo?.Nombre ?? "—")</strong></text>
+                            }
+                            · @idea.Fecha.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                        <h3 class="idea-full-title">@idea.Titulo</h3>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center">
+                        @if (idea.Status.Aprobada)
+                        {
+                            <span class="badge badge-success" style="font-size:0.9rem; padding: 0.4rem 1rem">✓ Aprobada</span>
+                        }
+                        else if (evaluada)
+                        {
+                            <span class="badge badge-pending" style="font-size:0.9rem; padding: 0.4rem 1rem">En revisión</span>
+                        }
+                        else
+                        {
+                            <span class="badge" style="background:rgba(148,163,184,0.1);color:#94a3b8; font-size:0.9rem; padding: 0.4rem 1rem">Sin evaluar</span>
+                        }
+                        <button type="button" class="btn-analyze" onclick="openSimilarityPanel(@idea.Id)" title="Analizar similitud">
+                            🔍
+                        </button>
+                    </div>
+                </div>
+
+                <p class="idea-full-body">@idea.Descripcion</p>
+
+                <div class="idea-full-footer">
+                    <div class="criterios-row">
+                        @if (evaluada || Model.EsProfesor)
+                        {
+                            <span style="font-size:0.8rem; color:var(--text-dim); margin-right:0.5rem">Evaluación:</span>
+                            
+                            <!-- Creativa -->
+                            <div class="criterio-pill @(idea.Status.Creativa ? "criterio-ok" : "criterio-no")">
+                                <span class="criterio-icon">@(idea.Status.Creativa ? "✓" : "✗")</span>
+                                <span>Creativa</span>
+                            </div>
+                            
+                            <!-- Bien Planteada -->
+                            <div class="criterio-pill @(idea.Status.BienPlanteada ? "criterio-ok" : "criterio-no")">
+                                <span class="criterio-icon">@(idea.Status.BienPlanteada ? "✓" : "✗")</span>
+                                <span>Bien planteada</span>
+                            </div>
+                            
+                            <!-- Aprobada -->
+                            <div class="criterio-pill @(idea.Status.Aprobada ? "criterio-ok" : "criterio-no")">
+                                <span class="criterio-icon">@(idea.Status.Aprobada ? "✓" : "✗")</span>
+                                <span>Aprobada</span>
+                            </div>
+                        }
+                    </div>
+
+                    @if (Model.EsProfesor)
+                    {
+                        <form asp-action="Evaluar" method="post" style="margin:0">
+                            <input type="hidden" name="IdeaId" value="@idea.Id" />
+                            <input type="hidden" name="FiltroEquipoId" value="@Model.FiltroEquipoId" />
+                            <input type="hidden" name="FiltroEstado" value="@Model.FiltroEstado" />
+                            
+                            <div class="eval-actions">
+                                <label class="eval-toggle">
+                                    <input type="checkbox" name="Creativa" value="true" @(idea.Status.Creativa ? "checked" : "") onchange="this.form.submit()">
+                                    <input type="hidden" name="Creativa" value="false">
+                                    <span>Creativa</span>
+                                </label>
+                                <label class="eval-toggle">
+                                    <input type="checkbox" name="BienPlanteada" value="true" @(idea.Status.BienPlanteada ? "checked" : "") onchange="this.form.submit()">
+                                    <input type="hidden" name="BienPlanteada" value="false">
+                                    <span>Bien planteada</span>
+                                </label>
+                                <label class="eval-toggle eval-toggle-aprobada">
+                                    <input type="checkbox" name="Aprobada" value="true" @(idea.Status.Aprobada ? "checked" : "") onchange="this.form.submit()">
+                                    <input type="hidden" name="Aprobada" value="false">
+                                    <span>Aprobar</span>
+                                </label>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- OFFCANVAS: Panel lateral de Similitud                         -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="similarityPanel" class="offcanvas-panel">
+    <div class="offcanvas-header">
+        <h3 style="margin:0; font-size:1.2rem">🔍 Ideas Similares</h3>
+        <button type="button" class="offcanvas-close" onclick="closeSimilarityPanel()">✕</button>
+    </div>
+
+    <div class="offcanvas-controls">
+        <label style="font-size:0.8rem; color:var(--text-dim); margin:0">
+            Umbral de confianza: <strong id="thresholdValue">5%</strong>
+        </label>
+        <input type="range" id="thresholdSlider" min="0" max="100" value="5" class="similarity-slider"
+               oninput="updateThreshold(this.value)">
+    </div>
+
+    <div id="similarityLoading" class="offcanvas-loading" style="display:none">
+        <div class="spinner"></div>
+        <p>Analizando con 3 algoritmos...</p>
+    </div>
+
+    <div id="similarityResults" class="offcanvas-results"></div>
+</div>
+<div id="offcanvasBackdrop" class="offcanvas-backdrop" onclick="closeSimilarityPanel()"></div>
+
+@section Scripts {
+    <script src="~/js/similarity.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,31 @@
+@model IdeasCreativasMVC.ViewModels.LoginViewModel
+@{ ViewData["Title"] = "Ingreso"; Layout = "_Layout"; }
+
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <h1>S.I.C. Ingreso</h1>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="All" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Usuario">Email o Usuario</label>
+                <input asp-for="Usuario" placeholder="admin o tu@email.com" autocomplete="username" />
+                <span asp-validation-for="Usuario" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Contraseña</label>
+                <input asp-for="Password" type="password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div class="auth-toggle">
+            ¿Eres alumno y no tienes cuenta?
+            <a asp-action="Registro">Regístrate</a>
+        </div>
+    </div>
+</div>

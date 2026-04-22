@@ -1,0 +1,90 @@
+@model IdeasCreativasMVC.ViewModels.ProfesorDashboardViewModel
+@{ ViewData["Title"] = "Panel Admin"; Layout = "_Layout"; }
+
+<h1>Panel de Administración</h1>
+
+<div class="grid">
+    <!-- Gestión de Equipos -->
+    <div class="card">
+        <h2>Gestión de Equipos</h2>
+
+        <form asp-action="CrearEquipo" method="post">
+            <div class="form-group">
+                <label>Nombre del Nuevo Equipo</label>
+                <input name="nombre" required placeholder="Equipo Alfa" />
+            </div>
+            <button type="submit">Crear Equipo</button>
+        </form>
+
+        <hr class="divider" />
+
+        <h3>Asignar Alumno</h3>
+        <form asp-action="Asignar" method="post">
+            <div class="form-group">
+                <label>Alumno</label>
+                <select name="alumnoId">
+                    @foreach (var a in Model.Alumnos)
+                    {
+                        <option value="@a.Id">@a.Nombre (@(a.IdEquipo.HasValue ? "Ya asignado" : "Sin equipo"))</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Equipo</label>
+                <select name="equipoId">
+                    @foreach (var e in Model.Equipos)
+                    {
+                        <option value="@e.Id">@e.Nombre</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="secondary" style="margin-top:0.5rem">Vincular</button>
+        </form>
+
+        @if (Model.AlumnosAsignados.Any())
+        {
+            <hr class="divider" />
+            <h3>Alumnos Asignados</h3>
+            @foreach (var a in Model.AlumnosAsignados)
+            {
+                var eq = Model.Equipos.FirstOrDefault(e => e.Id == a.IdEquipo);
+                <div class="list-item">
+                    <div>
+                        <strong>@a.Nombre</strong>
+                        <div class="meta-small">@(eq?.Nombre ?? "—")</div>
+                    </div>
+                    <form asp-action="Desvincular" asp-route-id="@a.Id" method="post" style="margin:0">
+                        <button type="submit" class="btn-danger-sm">Desvincular</button>
+                    </form>
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Resumen -->
+    <div class="card">
+        <h2>Resumen</h2>
+        <div class="summary-list">
+            <div class="list-item">
+                <span>Equipos creados</span>
+                <span class="badge badge-success">@Model.Equipos.Count</span>
+            </div>
+            <div class="list-item">
+                <span>Alumnos registrados</span>
+                <span class="badge badge-success">@Model.Alumnos.Count</span>
+            </div>
+            <div class="list-item">
+                <span>Alumnos sin equipo</span>
+                <span class="badge badge-pending">@Model.Alumnos.Count(a => !a.IdEquipo.HasValue)</span>
+            </div>
+            <div class="list-item">
+                <span>Ideas postuladas</span>
+                <span class="badge badge-success">@Model.TotalIdeas</span>
+            </div>
+        </div>
+
+        <a asp-controller="Profesor" asp-action="Reporte" class="btn-secondary-link">
+            Exportar Reporte JSON
+        </a>
+    </div>
+</div>

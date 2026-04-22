@@ -1,0 +1,267 @@
+{
+  "Alumnos": [
+    {
+      "Id": 1,
+      "Nombre": "franco german",
+      "Usuario": "",
+      "Password": "fra123",
+      "IdEquipo": 1
+    },
+    {
+      "Id": 2,
+      "Nombre": "test",
+      "Usuario": "test123",
+      "Password": "test123",
+      "IdEquipo": 1
+    }
+  ],
+  "Profesores": [
+    {
+      "Id": 100,
+      "Usuario": "admin",
+      "Password": "admin123",
+      "Nombre": "Admin Profesor"
+    }
+  ],
+  "Equipos": [
+    {
+      "Id": 1,
+      "Nombre": "test"
+    }
+  ],
+  "Ideas": [
+    {
+      "Id": 1,
+      "Titulo": "test",
+      "Descripcion": "testtt",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-14T21:46:38.2947238-03:00",
+      "Status": {
+        "Creativa": true,
+        "BienPlanteada": true,
+        "Aprobada": true
+      }
+    },
+    {
+      "Id": 2,
+      "Titulo": "test",
+      "Descripcion": "Listar las canciones mas escuchadas por mis amigos",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:13.1307968-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 3,
+      "Titulo": "probando",
+      "Descripcion": "Escuchar una lista de canciones que sean escuchadas fercuentemente por mis amigos\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:21.0328477-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 4,
+      "Titulo": "hola",
+      "Descripcion": "Poder crear mi propia lista de canciones sin importar de que banda son\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:27.8557425-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 5,
+      "Titulo": "probandoo",
+      "Descripcion": "Guardar listas de temas que me gustan de cualquier banda\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:36.2749357-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 6,
+      "Titulo": "lista",
+      "Descripcion": "Generar una lista de reproducci\u00F3n de canciones del mismo g\u00E9nero\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:45.4846041-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 7,
+      "Titulo": "escuchar",
+      "Descripcion": "Escuchar una despues de otra canciones del mismo g\u00E9nero\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:52.5239057-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 8,
+      "Titulo": "horas",
+      "Descripcion": "Mostrar al usuario cuantas horas de m\u00FAsica escuch\u00F3 en la ultima semana\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:07:58.7634481-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 9,
+      "Titulo": "horas",
+      "Descripcion": "Contador de horas de reproducci\u00F3n de la \u00FAltima semana\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:08:15.9758544-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 10,
+      "Titulo": "10 canciones",
+      "Descripcion": "Mostrar lista de las \u00FAltimas 10 canciones que escuch\u00E9\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:08:24.9449383-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 11,
+      "Titulo": "ultimas 10",
+      "Descripcion": "Listar \u00FAltimas 10 canciones reproducidas\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:08:32.9007521-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 12,
+      "Titulo": "letra",
+      "Descripcion": "Ver la letra de una canci\u00F3n\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:08:38.4202972-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 13,
+      "Titulo": "ver letra",
+      "Descripcion": "Cuando escucho un tema que tiene la letra, poder verla\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:08:45.9867966-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 14,
+      "Titulo": "buscar",
+      "Descripcion": "Buscar canciones por nombre del tema o nombre de la banda\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:08:53.8220661-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 15,
+      "Titulo": "filtro ",
+      "Descripcion": "Buscar canciones por artistas, nombre del disco, o la banda\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:09:02.9056735-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 16,
+      "Titulo": "favoritos",
+      "Descripcion": "Agregar una cancion a mis favoritos\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:09:09.9966515-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 17,
+      "Titulo": "lista me gusta",
+      "Descripcion": "Crear una lista de canciones favoritas\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:09:21.3228805-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 18,
+      "Titulo": "tiempo escuchado artista",
+      "Descripcion": "Mostrar el tiempo que escuche un artista o un g\u00E9nero\r\n",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:09:36.1466054-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    },
+    {
+      "Id": 19,
+      "Titulo": "tiempo total artista",
+      "Descripcion": "Ver tiempo total de reproducci\u00F3n de un artista o g\u00E9nero",
+      "IdEquipo": 1,
+      "Fecha": "2026-04-20T21:09:44.3060632-03:00",
+      "Status": {
+        "Creativa": false,
+        "BienPlanteada": false,
+        "Aprobada": false
+      }
+    }
+  ],
+  "NextIds": {
+    "Alumnos": 3,
+    "Equipos": 2,
+    "Ideas": 20
+  }
+}

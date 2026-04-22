@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProfessionalAnalyzer.Tests/ProfessionalAnalyzer.Tests.csproj" />
+  <Project Path="ProfessionalAnalyzer/ProfessionalAnalyzer.csproj" />
+</Solution>
